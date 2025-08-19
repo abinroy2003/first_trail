@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amphenol</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+  <script>
+    // Prevent cached pages after logout
+    if (performance.navigation.type === performance.navigation.TYPE_BACK_FORWARD) {
+      location.reload(true);
+    }
+  </script>
+</head>
+ <style>
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 250px;
+      height: 100vh;
+      background-color: #f8f9fa;
+      padding-top: 20px;
+      z-index: 1050;
+    }
+    .sidebar img {
+      display: block;
+      margin: 0 auto 1rem;
+      height: 80px;
+    }
+    .sidebar .list-group {
+      margin-top: 20px;
+    }
+    .content {
+      margin-left: 250px;
+      padding: 20px;
+    }
+    .grey1{
+        background-color: #dee2e6;
+    }
+    @media (max-width: 768px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+      .content {
+        margin-left: 0;
+      }
+    }
+  </style>
+
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <span class="navbar-brand">My App</span>
+      <div class="ms-auto">
+        <span id="welcome" class="text-white me-3"></span>
+         <button id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+      </div>
+    </div>
+  </nav>
+ 
+</head>
+
+
+<!-- Sidebar -->
+<div class="sidebar bg-white ">
+<img src="/public/left_menu_logo.png" alt="logo" class="img-fluid mx-auto d-block" style="max-height: 80px;">
+  <div class="list-group ps-3 pe-4">
+    <a href="#" class="list-group-item list-group-item-action " id="stocks">
+      <i class="fa-solid fa-boxes-stacked"></i> Stocks
+    </a>
+    <a href="#" class="list-group-item list-group-item-action " id="master">
+      <i class="fa-solid fa-gear"></i> Master
+    </a>
+    <a href="#" class="list-group-item list-group-item-action " id="users">
+      <i class="fas fa-users"></i> Users
+    </a>
+    <a href="#" class="list-group-item list-group-item-action " id="profile">
+      <i class="fas fa-user-circle"></i> My Profile
+    </a>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="content grey1">
+  
+  <!-- Stocks Section -->
+  <div id="stocksContent" class="page-content " style="display: none;">
+    
+    <!-- Stocks Navbar -->
+    <nav class="navbar navbar-expand-lg bg-transparent mb-3 p-2">
+
+      <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#" id="stockmain">Stock</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" id="purchasemain">Purchase</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" id="stockTransfermain">Stock Transfer</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" id="consumptionmain">Consumption</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Stock Search Form -->
+    <div id="stockc" class="sub-section">
+  <div class="container-fluid mt-3 bg-white p-3">
+    <h4 class="mb-3">Stock Search</h4>
+    <form id="stockForm">
+      <div class="row g-2">
+        <div class="col-md-3"><label class="form-label">Item Code</label><input type="text" class="form-control form-control-sm" name="itemCode"></div>
+        <div class="col-md-3"><label class="form-label">Invoice No</label><input type="text" class="form-control form-control-sm" name="invoiceNo"></div>
+        <div class="col-md-3"><label class="form-label">PO No</label><input type="text" class="form-control form-control-sm" name="poNo"></div>
+        <div class="col-md-3"><label class="form-label">Sub Category</label><input type="text" class="form-control form-control-sm" name="subCategory"></div>
+        <div class="col-md-3"><label class="form-label">Batch No</label><input type="text" class="form-control form-control-sm" name="batchNo"></div>
+        <div class="col-md-3"><label class="form-label">Supplier</label><input type="text" class="form-control form-control-sm" name="supplier"></div>
+        <div class="col-md-3"><label class="form-label">Invoice Date</label><input type="date" class="form-control form-control-sm" name="invoiceDate"></div>
+        <div class="col-md-3"><label class="form-label">Manufacturing Date</label><input type="date" class="form-control form-control-sm" name="mfgDate"></div>
+        <div class="col-md-3"><label class="form-label">Shipping Date</label><input type="date" class="form-control form-control-sm" name="shipDate"></div>
+        <div class="col-md-3"><label class="form-label">Carton No</label><input type="text" class="form-control form-control-sm" name="cartonNo"></div>
+        <div class="col-md-3"><label class="form-label">QR Code</label><input type="text" class="form-control form-control-sm" name="qrCode"></div>
+      </div>
+      <div class="mt-4">
+        <button type="submit" class="btn btn-success btn-sm">Search</button>
+        <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <table border="1" class="container-fluid pt-5 table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Item Code</th>
+        <th>Invoice No</th>
+        <th>PO No</th>
+        <th>Sub Category</th>
+        <th>Batch No</th>
+        <th>Supplier</th>
+        <th>Invoice Date</th>
+        <th>Manufacturing Date</th>
+        <th>Shipping Date</th>
+        <th>Carton No</th>
+        <th>QR Code</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="purchaseTableBody"></tbody>
+  </table>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal fade" id="viewModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Stock Details</h5></div>
+      <div class="modal-body" id="viewModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Edit Stock</h5></div>
+      <div class="modal-body">
+        <form id="editStockForm">
+          <input type="hidden" name="id" id="editId">
+
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <label>Item Code</label>
+              <input type="text" class="form-control" id="editItemCode" name="itemCode">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>Invoice No</label>
+              <input type="text" class="form-control" id="editInvoiceNo" name="invoiceNo">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>PO No</label>
+              <input type="text" class="form-control" id="editPoNo" name="poNo">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>Supplier</label>
+              <input type="text" class="form-control" id="editSupplier" name="supplier">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>Batch No</label>
+              <input type="text" class="form-control" id="editBatchNo" name="batchNo">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>Sub Category</label>
+              <input type="text" class="form-control" id="editSubCategory" name="subCategory">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>Invoice Date</label>
+              <input type="date" class="form-control" id="editInvoiceDate" name="invoiceDate">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>Manufacturing Date</label>
+              <input type="date" class="form-control" id="editManufacturingDate" name="manufacturingDate">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>Shipping Date</label>
+              <input type="date" class="form-control" id="editShippingDate" name="shippingDate">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>Carton No</label>
+              <input type="text" class="form-control" id="editCartonNo" name="cartonNo">
+            </div>
+            <div class="col-md-6 mb-2">
+              <label>QR Code</label>
+              <input type="text" class="form-control" id="editQrCode" name="qrCode">
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <button type="submit" class="btn btn-success">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+ 
+
+    
+<!-- Stock Transfer Form  -->
+<div id="stockTransferc" class="sub-section" style="display: none;">
+  <div class="container-fluid mt-3 bg-white p-3">
+    <h4 class="mb-3">Stock Transfer</h4>
+    <form>
+      <div class="row g-2">
+        <div class="col-md-4"><label class="form-label">Item Code</label><input type="text" class="form-control form-control-sm" name="itemCode"></div>
+        <div class="col-md-4"><label class="form-label">Item name</label><input type="text" class="form-control form-control-sm"></div>
+        <div class="col-md-4"><label class="form-label">To Location</label><input type="text" class="form-control form-control-sm"></div>
+        <div class="col-md-4"><label class="form-label">To Sub Location</label><input type="text" class="form-control form-control-sm"></div>
+        <div class="col-md-4"><label class="form-label">From Carton No</label><input type="text" class="form-control form-control-sm"></div>
+        <div class="col-md-4"><label class="form-label">From Qr code</label><input type="text" class="form-control form-control-sm"></div>
+        <div class="col-md-4"><label class="form-label">To Carton No</label><input type="text" class="form-control form-control-sm"></div>
+        <div class="col-md-4"><label class="form-label">To QR code</label><input type="text" class="form-control form-control-sm"></div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-auto"><button type="submit" class="btn btn-success btn-sm">Create Stock Transfer</button></div>
+        <div class="col-auto"><button type="reset" class="btn btn-danger btn-sm">Reset</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- Purchase Form -->
+<div id="purchasec" class="sub-section" style="display: none;">
+  <div class="container-fluid mt-3 bg-white p-3">
+    <h4 class="mb-3">Purchase Entry</h4>
+    <form>
+      <div class="row g-2">
+        <div class="col-md-3"><label class="form-label">Item Code</label><input type="text" class="form-control form-control-sm" name="itemCode"></div>
+        <div class="col-md-3"><label class="form-label">Invoice No</label><input type="text" class="form-control form-control-sm" name="invoiceNo"></div>
+        <div class="col-md-3"><label class="form-label">PO No</label><input type="text" class="form-control form-control-sm" name="poNo"></div>
+        <div class="col-md-3"><label class="form-label">Sub Category</label><input type="text" class="form-control form-control-sm" name="subCategory"></div>
+        <div class="col-md-3"><label class="form-label">Batch No</label><input type="text" class="form-control form-control-sm" name="batchNo"></div>
+        <div class="col-md-3"><label class="form-label">Supplier</label><input type="text" class="form-control form-control-sm" name="supplier"></div>
+        <div class="col-md-3"><label class="form-label">Invoice Date</label><input type="date" class="form-control form-control-sm" name="invoiceDate"></div>
+        <div class="col-md-3"><label class="form-label">Manufacturing Date</label><input type="date" class="form-control form-control-sm" name="mfgDate"></div>
+        <div class="col-md-3"><label class="form-label">Shipping Date</label><input type="date" class="form-control form-control-sm" name="shipDate"></div>
+        <div class="col-md-3"><label class="form-label">Carton No</label><input type="text" class="form-control form-control-sm" name="cartonNo"></div>
+        <div class="col-md-3"><label class="form-label">QR Code</label><input type="text" class="form-control form-control-sm" name="qrCode"></div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-auto">
+          <button type="submit" class="btn btn-success btn-sm">Create Purchase</button>
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-success btn-sm">Search</button>
+        </div>
+        <div class="col-auto">
+          <button type="reset" class="btn btn-danger btn-sm">Reset</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <table border="1" class="container-fluid pt-5">
+  <thead>
+    <tr>
+      <th>Item Code</th>
+      <th>Invoice No</th>
+      <th>PO No</th>
+      <th>Sub Category</th>
+      <th>Batch No</th>
+      <th>Supplier</th>
+      <th>Invoice Date</th>
+      <th>Manufacturing Date</th>
+      <th>Shipping Date</th>
+      <th>Carton No</th>
+      <th>QR Code</th>
+    </tr>
+  </thead>
+  <tbody id="purchaseTableBody"></tbody>
+</table>
+</div>
+
+<!-- Consumption Form -->
+<div id="consumptionc" class="sub-section" style="display: none;">
+  <div class="container-fluid mt-3 bg-white p-3">
+    <h4 class="mb-3">Consumption Entry</h4>
+    <form>
+      <div class="row g-2">
+        <div class="col-md-4"><label class="form-label">Item Code</label><input type="text" class="form-control form-control-sm"></div>
+        <div class="col-md-4"><label class="form-label">Item name</label><input type="text" class="form-control form-control-sm"></div>
+        <div class="col-md-3"><label class="form-label">Carton No</label><input type="text" class="form-control form-control-sm" name="cartonNo"></div>
+        <div class="col-md-3"><label class="form-label">QR Code</label><input type="text" class="form-control form-control-sm" name="qrCode"></div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-auto"><button type="submit" class="btn btn-success btn-sm">Submit</button></div>
+        <div class="col-auto"><button type="reset" class="btn btn-danger btn-sm">Reset</button></div>
+      </div>
+    </form>
+  </div>
+  
+
+
+
+</div>
+
+  <!-- Master Page -->
+  <div id="masterContent" class="page-content" style="display: none;">
+    <h2>Master Page</h2>
+    <p>This is the content for the Master page.</p>
+  </div>
+
+  <!-- Users Page -->
+  <div id="usersContent" class="page-content" style="display: none;">
+    <h2>Users Page</h2>
+    <p>This is the content for the Users page.</p>
+  </div>
+
+  <!-- Profile Page -->
+  <div id="profileContent" class="page-content" style="display: none;">
+    <h2>My Profile Page</h2>
+    <p>This is the content for My Profile page.</p>
+  </div>
+
+</div>
+
+
+
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ---------------------------
+  // Sidebar Navigation Handling
+  // ---------------------------
+  document.getElementById("stocks").addEventListener("click", function () {
+    showContent("stocksContent");
+  });
+  document.getElementById("master").addEventListener("click", function () {
+    showContent("masterContent");
+  });
+  document.getElementById("users").addEventListener("click", function () {
+    showContent("usersContent");
+  });
+  document.getElementById("profile").addEventListener("click", function () {
+    showContent("profileContent");
+  });
+
+  document.getElementById("stockmain").addEventListener("click", function () {
+    toggleStockSubContent("stockc");
+  });
+  document.getElementById("purchasemain").addEventListener("click", function () {
+    toggleStockSubContent("purchasec");
+  });
+  document.getElementById("stockTransfermain").addEventListener("click", function () {
+    toggleStockSubContent("stockTransferc");
+  });
+  document.getElementById("consumptionmain").addEventListener("click", function () {
+    toggleStockSubContent("consumptionc");
+  });
+
+  function showContent(contentId) {
+    const allPages = document.querySelectorAll('.page-content');
+    allPages.forEach(el => el.style.display = "none");
+    document.getElementById(contentId).style.display = "block";
+
+    if (contentId === 'stocksContent') {
+      toggleStockSubContent('stockc');
+    }
+    localStorage.setItem("selectedPage", contentId);
+  }
+
+  function toggleStockSubContent(subId) {
+    const subs = document.querySelectorAll('#stocksContent .sub-section');
+    subs.forEach(el => el.style.display = "none");
+    document.getElementById(subId).style.display = "block";
+  }
+
+  // ---------------------------
+  // Protected Fetch Functions
+  // ---------------------------
+  async function loadStocks(token) {
+    try {
+      const res = await fetch("http://localhost:3000/stocks/all", {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await res.json();
+      console.log("Fetched stocks:", data);
+
+      const tbody = document.getElementById("purchaseTableBody");
+      tbody.innerHTML = "";
+
+      if (Array.isArray(data)) {
+        data.forEach(row => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td>${row.itemCode || ""}</td>
+    <td>${row.invoiceNo || ""}</td>
+    <td>${row.poNo || ""}</td>
+    <td>${row.subCategory || ""}</td>
+    <td>${row.batchNo || ""}</td>
+    <td>${row.supplier || ""}</td>
+    <td>${row.invoiceDate || ""}</td>
+    <td>${row.manufacturingDate || ""}</td>
+    <td>${row.shippingDate || ""}</td>
+    <td>${row.cartonNo || ""}</td>
+    <td>${row.qrCode || ""}</td>
+    <td>
+      <button class="btn btn-info btn-sm" onclick="viewStock(${row.id})">View</button>
+      <button class="btn btn-warning btn-sm" onclick="editStock(${row.id})">Edit</button>
+    </td>
+  `;
+  tbody.appendChild(tr);
+});
+
+      } else {
+        tbody.innerHTML = `<tr><td colspan="11">No records found</td></tr>`;
+      }
+    } catch (err) {
+      console.error("❌ Error loading stocks:", err);
+    }
+  }
+
+  async function loadPurchases(token) {
+    try {
+      const res = await fetch("http://localhost:3000/api/purchases", {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await res.json();
+      console.log("Fetched purchases:", data);
+
+      const tbody = document.getElementById("purchaseTableBody");
+      tbody.innerHTML = "";
+
+      if (Array.isArray(data)) {
+        data.forEach(row => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row.itemCode || ""}</td>
+            <td>${row.invoiceNo || ""}</td>
+            <td>${row.poNo || ""}</td>
+            <td>${row.subCategory || ""}</td>
+            <td>${row.batchNo || ""}</td>
+            <td>${row.supplier || ""}</td>
+            <td>${row.invoiceDate || ""}</td>
+            <td>${row.manufacturingDate || ""}</td>
+            <td>${row.shippingDate || ""}</td>
+            <td>${row.cartonNo || ""}</td>
+            <td>${row.qrCode || ""}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } else {
+        tbody.innerHTML = `<tr><td colspan="11">No purchases found</td></tr>`;
+      }
+    } catch (err) {
+      console.error("❌ Error loading purchases:", err);
+    }
+  }
+
+  // ---------------------------
+  // Stock Search Form Handling
+  // ---------------------------
+  document.getElementById("stockForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const token = localStorage.getItem('token');
+    if (!token) return window.location.href = 'login.html';
+
+    const formData = new FormData(this);
+    const payload = {};
+    formData.forEach((value, key) => {
+      if (value.trim() !== "") payload[key] = value.trim();
+    });
+
+    try {
+      const res = await fetch("http://localhost:3000/stocks/search-stock", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await res.json();
+      const tbody = document.getElementById("purchaseTableBody");
+      tbody.innerHTML = "";
+
+      if (result.success && result.data.length > 0) {
+        result.data.forEach(row => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${row.itemCode || ""}</td>
+            <td>${row.invoiceNo || ""}</td>
+            <td>${row.poNo || ""}</td>
+            <td>${row.subCategory || ""}</td>
+            <td>${row.batchNo || ""}</td>
+            <td>${row.supplier || ""}</td>
+            <td>${row.invoiceDate || ""}</td>
+            <td>${row.manufacturingDate || ""}</td>
+            <td>${row.shippingDate || ""}</td>
+            <td>${row.cartonNo || ""}</td>
+            <td>${row.qrCode || ""}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } else {
+        tbody.innerHTML = `<tr><td colspan="11" class="text-center">No records found</td></tr>`;
+      }
+    } catch (err) {
+      console.error("❌ Error searching stocks:", err);
+    }
+  });
+
+ // ---------------------------
+// Token Check & Initial Load
+// ---------------------------
+(async function initApp() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  try {
+    const res = await fetch('http://localhost:3000/auth/check', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    const data = await res.json();
+
+    if (!data.loggedIn) {
+      localStorage.removeItem('token');
+      window.location.href = 'login.html';
+      return;
+    }
+
+    document.getElementById('welcome').innerText = `Hi, ${data.username}`;
+
+    // Show last visited page
+    const savedPage = localStorage.getItem("selectedPage") || "stocksContent";
+    showContent(savedPage);
+
+    // Load default data
+    loadStocks();
+
+  } catch (err) {
+    console.error(err);
+    window.location.href = 'login.html';
+  }
+})();
+
+// ---------------------------
+// Logout Button
+// ---------------------------
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  localStorage.removeItem('token');
+  window.location.href = 'login.html';
+});
+
+// ---------------------------
+// Load Stocks
+// ---------------------------
+async function loadStocks() {
+  const token = localStorage.getItem('token');
+  try {
+    const res = await fetch('http://localhost:3000/stocks/all', {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const data = await res.json();
+    renderStockTable(data);
+  } catch (err) {
+    console.error('❌ Error loading stocks:', err);
+  }
+}
+
+// ---------------------------
+// Render Stock Table
+// ---------------------------
+function renderStockTable(stocks) {
+  const tbody = document.getElementById('purchaseTableBody');
+  tbody.innerHTML = '';
+
+  if (!stocks || stocks.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="12" class="text-center">No records found</td></tr>`;
+    return;
+  }
+
+  stocks.forEach(stock => {
+    tbody.innerHTML += `
+      <tr>
+        <td>${stock.itemCode || ''}</td>
+        <td>${stock.invoiceNo || ''}</td>
+        <td>${stock.poNo || ''}</td>
+        <td>${stock.subCategory || ''}</td>
+        <td>${stock.batchNo || ''}</td>
+        <td>${stock.supplier || ''}</td>
+        <td>${stock.invoiceDate || ''}</td>
+        <td>${stock.manufacturingDate || ''}</td>
+        <td>${stock.shippingDate || ''}</td>
+        <td>${stock.cartonNo || ''}</td>
+        <td>${stock.qrCode || ''}</td>
+        <td>
+          <button class="btn btn-info btn-sm view-btn" data-id="${stock.id}">View</button>
+          <button class="btn btn-warning btn-sm edit-btn" data-id="${stock.id}">Edit</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+// ---------------------------
+// Event Delegation for Buttons
+// ---------------------------
+document.getElementById('purchaseTableBody').addEventListener('click', (e) => {
+  if (e.target.classList.contains('view-btn')) {
+    viewStock(e.target.dataset.id);
+  }
+  if (e.target.classList.contains('edit-btn')) {
+    editStock(e.target.dataset.id);
+  }
+});
+
+// ---------------------------
+// Search Stocks
+// ---------------------------
+document.getElementById("stockForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const token = localStorage.getItem('token');
+  if (!token) return window.location.href = 'login.html';
+
+  const formData = new FormData(this);
+  const payload = {};
+  formData.forEach((value, key) => {
+    if (value.trim() !== "") payload[key] = value.trim();
+  });
+
+  try {
+    const res = await fetch("http://localhost:3000/stocks/search-stock", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await res.json();
+    if (result.success) {
+      renderStockTable(result.data);
+    } else {
+      renderStockTable([]);
+    }
+  } catch (err) {
+    console.error("❌ Error searching stocks:", err);
+  }
+});
+
+// ---------------------------
+// View Stock
+// ---------------------------
+async function viewStock(id) {
+  const token = localStorage.getItem('token');
+  const res = await fetch(`http://localhost:3000/stocks/${id}`, {
+    headers: { 'Authorization': `Bearer ${token}` }
+  });
+  const stock = await res.json();
+
+  let html = '';
+  for (let key in stock) {
+    html += `<p><strong>${key}:</strong> ${stock[key] || ''}</p>`;
+  }
+  document.getElementById('viewModalBody').innerHTML = html;
+  new bootstrap.Modal(document.getElementById('viewModal')).show();
+}
+
+// ---------------------------
+// Edit Stock
+// ---------------------------
+function editStock(id) {
+  const token = localStorage.getItem('token');
+  fetch(`http://localhost:3000/stocks/${id}`, {
+    headers: { 'Authorization': `Bearer ${token}` }
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (!data || !data.id) {
+      alert('Stock not found.');
+      return;
+    }
+    document.getElementById('editId').value = data.id;
+    document.getElementById('editItemCode').value = data.itemCode || '';
+    document.getElementById('editInvoiceNo').value = data.invoiceNo || '';
+    document.getElementById('editPoNo').value = data.poNo || '';
+    document.getElementById('editSupplier').value = data.supplier || '';
+    document.getElementById('editBatchNo').value = data.batchNo || '';
+    document.getElementById('editSubCategory').value = data.subCategory || '';
+    document.getElementById('editInvoiceDate').value = data.invoiceDate ? data.invoiceDate.split('T')[0] : '';
+    document.getElementById('editManufacturingDate').value = data.manufacturingDate ? data.manufacturingDate.split('T')[0] : '';
+    document.getElementById('editShippingDate').value = data.shippingDate ? data.shippingDate.split('T')[0] : '';
+    document.getElementById('editCartonNo').value = data.cartonNo || '';
+    document.getElementById('editQrCode').value = data.qrCode || '';
+    new bootstrap.Modal(document.getElementById('editModal')).show();
+  })
+  .catch(err => console.error('❌ Error fetching stock:', err));
+}
+
+// ---------------------------
+// Save Edited Stock
+// ---------------------------
+document.getElementById('editStockForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const token = localStorage.getItem('token');
+  const id = document.getElementById('editId').value;
+
+  const formData = {
+    itemCode: document.getElementById('editItemCode').value,
+    invoiceNo: document.getElementById('editInvoiceNo').value,
+    poNo: document.getElementById('editPoNo').value,
+    supplier: document.getElementById('editSupplier').value,
+    batchNo: document.getElementById('editBatchNo').value,
+    subCategory: document.getElementById('editSubCategory').value,
+    invoiceDate: document.getElementById('editInvoiceDate').value,
+    manufacturingDate: document.getElementById('editManufacturingDate').value,
+    shippingDate: document.getElementById('editShippingDate').value,
+    cartonNo: document.getElementById('editCartonNo').value,
+    qrCode: document.getElementById('editQrCode').value
+  };
+
+  fetch(`http://localhost:3000/stocks/${id}`, {
+    method: 'PUT',
+    headers: { 
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    },
+    body: JSON.stringify(formData)
+  })
+  .then(res => res.json())
+  .then(response => {
+    if (response.success) {
+      alert('Stock updated successfully!');
+      document.getElementById('editStockForm').reset();
+      bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+      loadStocks();
+    } else {
+      alert(response.message || 'Update failed.');
+    }
+  })
+  .catch(err => console.error('❌ Error updating stock:', err));
+});
+
+// document.addEventListener('DOMContentLoaded', loadStocks);
+
+
+
+</script>
+
+
+</body>
+</html>
